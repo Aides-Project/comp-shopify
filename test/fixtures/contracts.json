@@ -1,0 +1,2356 @@
+[
+  {
+    "connector": "shopify",
+    "operation": "products",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "shopify",
+    "operation": "products",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "products",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "products",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "products",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "ok",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 1,
+      "unknown": 0,
+      "untracked": 0,
+      "items": [
+        {
+          "id": "12",
+          "title": "Towel",
+          "state": "ACTIVE",
+          "updated": "2026-10-01T01:23:45Z",
+          "url": "https://sample-shop.myshopify.com/admin/products/12"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "products",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "page": 0
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "products",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "page": 11
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "products",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "query": "mutation"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "products",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "after": "abc"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "products",
+    "input": {
+      "resource": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "products",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "ok",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 1,
+      "unknown": 0,
+      "untracked": 0,
+      "items": [
+        {
+          "id": "12",
+          "title": "Towel",
+          "state": "ACTIVE",
+          "updated": "2026-10-01T01:23:45Z",
+          "url": "https://sample-shop.myshopify.com/admin/products/12",
+          "email": "hidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "variants",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "product": "12"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "shopify",
+    "operation": "variants",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "product": "12"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "variants",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "product": "12"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "variants",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "product": "12"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "variants",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "product": "12"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "ok",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 1,
+      "unknown": 0,
+      "untracked": 0,
+      "items": [
+        {
+          "id": "11",
+          "title": "Variant",
+          "item": "21",
+          "tracked": true,
+          "updated": "2026-10-01T01:23:45Z",
+          "product": "12",
+          "url": "https://sample-shop.myshopify.com/admin/products/12/variants/11",
+          "sku": "SKU"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "variants",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "product": "12",
+      "page": 0
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "variants",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "product": "12",
+      "page": 11
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "variants",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "product": "12",
+      "query": "mutation"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "variants",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "product": "12",
+      "after": "abc"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "variants",
+    "input": {
+      "resource": "",
+      "product": "12"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "variants",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "variants",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "product": "12"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "ok",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 1,
+      "unknown": 0,
+      "untracked": 0,
+      "items": [
+        {
+          "id": "11",
+          "title": "Variant",
+          "item": "21",
+          "tracked": true,
+          "updated": "2026-10-01T01:23:45Z",
+          "product": "12",
+          "url": "https://sample-shop.myshopify.com/admin/products/12/variants/11",
+          "sku": "SKU",
+          "email": "hidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "inventory",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "shopify",
+    "operation": "inventory",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "inventory",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "inventory",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "inventory",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "ok",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 1,
+      "unknown": 0,
+      "untracked": 0,
+      "items": [
+        {
+          "id": "21",
+          "title": "SKU",
+          "item": "21",
+          "tracked": true,
+          "updated": "2026-10-01T01:23:45Z",
+          "sku": "SKU"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "inventory",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "page": 0
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "inventory",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "page": 11
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "inventory",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "query": "mutation"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "inventory",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "after": "abc"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "inventory",
+    "input": {
+      "resource": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "inventory",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "ok",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 1,
+      "unknown": 0,
+      "untracked": 0,
+      "items": [
+        {
+          "id": "21",
+          "title": "SKU",
+          "item": "21",
+          "tracked": true,
+          "updated": "2026-10-01T01:23:45Z",
+          "sku": "SKU",
+          "email": "hidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "locations",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "shopify",
+    "operation": "locations",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "locations",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "locations",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "locations",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "ok",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 1,
+      "unknown": 0,
+      "untracked": 0,
+      "items": [
+        {
+          "id": "11",
+          "title": "East",
+          "location": "11",
+          "active": true,
+          "url": "https://sample-shop.myshopify.com/admin/settings/locations/11"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "locations",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "page": 0
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "locations",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "page": 11
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "locations",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "query": "mutation"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "locations",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "after": "abc"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "locations",
+    "input": {
+      "resource": ""
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "locations",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "ok",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 1,
+      "unknown": 0,
+      "untracked": 0,
+      "items": [
+        {
+          "id": "11",
+          "title": "East",
+          "location": "11",
+          "active": true,
+          "url": "https://sample-shop.myshopify.com/admin/settings/locations/11",
+          "email": "hidden"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "levels",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "item": "21"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "shopify",
+    "operation": "levels",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "item": "21"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "levels",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "item": "21"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "levels",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "item": "21"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "levels",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "item": "21"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "ok",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 1,
+      "unknown": 0,
+      "untracked": 0,
+      "items": [
+        {
+          "id": "11",
+          "title": "East",
+          "location": "11",
+          "active": true,
+          "url": "https://sample-shop.myshopify.com/admin/settings/locations/11",
+          "item": "21",
+          "tracked": true,
+          "updated": "2026-10-01T01:23:45Z",
+          "available": -1,
+          "onHand": 2,
+          "state": "known"
+        }
+      ],
+      "tracked": true
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "levels",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "item": "21",
+      "page": 0
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "levels",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "item": "21",
+      "page": 11
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "levels",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "item": "21",
+      "query": "mutation"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "levels",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "item": "21",
+      "after": "abc"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "levels",
+    "input": {
+      "resource": "",
+      "item": "21"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "levels",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "levels",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "item": "21"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "ok",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 1,
+      "unknown": 0,
+      "untracked": 0,
+      "items": [
+        {
+          "id": "11",
+          "title": "East",
+          "location": "11",
+          "active": true,
+          "url": "https://sample-shop.myshopify.com/admin/settings/locations/11",
+          "item": "21",
+          "tracked": true,
+          "updated": "2026-10-01T01:23:45Z",
+          "available": -1,
+          "onHand": 2,
+          "state": "known",
+          "email": "hidden"
+        }
+      ],
+      "tracked": true
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "low",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "location": "11"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "shopify",
+    "operation": "low",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "location": "11"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "low",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "location": "11"
+    },
+    "caller": "widget",
+    "expect": "accept"
+  },
+  {
+    "connector": "shopify",
+    "operation": "low",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "location": "11"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "low",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "location": "11"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "ok",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 1,
+      "unknown": 0,
+      "untracked": 0,
+      "items": [
+        {
+          "id": "11",
+          "title": "Variant",
+          "item": "21",
+          "tracked": true,
+          "updated": "2026-10-01T01:23:45Z",
+          "product": "12",
+          "url": "https://sample-shop.myshopify.com/admin/products/12/variants/11",
+          "sku": "SKU",
+          "location": "11",
+          "available": -1,
+          "onHand": 2,
+          "state": "known"
+        }
+      ],
+      "location": "11",
+      "threshold": 5,
+      "warehouse": "East"
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "low",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "location": "11",
+      "page": 0
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "low",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "location": "11",
+      "page": 11
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "low",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "location": "11",
+      "query": "mutation"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "low",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "location": "11",
+      "after": "abc"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "low",
+    "input": {
+      "resource": "",
+      "location": "11"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "low",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "low",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "location": "11",
+      "threshold": 0.5
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "low",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "location": "11"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "ok",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 1,
+      "unknown": 0,
+      "untracked": 0,
+      "items": [
+        {
+          "id": "11",
+          "title": "Variant",
+          "item": "21",
+          "tracked": true,
+          "updated": "2026-10-01T01:23:45Z",
+          "product": "12",
+          "url": "https://sample-shop.myshopify.com/admin/products/12/variants/11",
+          "sku": "SKU",
+          "location": "11",
+          "available": -1,
+          "onHand": 2,
+          "state": "known",
+          "email": "hidden"
+        }
+      ],
+      "location": "11",
+      "threshold": 5,
+      "warehouse": "East"
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "demo.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "demo.myshopify.com",
+      "status": "ok",
+      "from": "2026-01-31T00:00:00Z",
+      "to": "2026-04-01T00:00:00Z",
+      "page": 1,
+      "items": [
+        {
+          "id": "123",
+          "number": 1001,
+          "createdAt": "2026-01-31T00:00:00Z",
+          "updatedAt": "2026-03-31T00:00:00Z",
+          "amount": "1000000000000000.05",
+          "currency": "CAD",
+          "payment": "PARTIALLY_REFUNDED",
+          "fulfillment": "ON_HOLD",
+          "url": "https://demo.myshopify.com/admin/orders/123"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "demo.myshopify.com",
+      "days": 60,
+      "page": 10
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {},
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "demo.myshopify.com",
+      "days": 0
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "demo.myshopify.com",
+      "days": 61
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "demo.myshopify.com",
+      "page": 11
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "demo.myshopify.com",
+      "after": "opaque"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "demo.myshopify.com",
+      "query": "mutation"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "demo.myshopify.com",
+      "customer": true
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "demo.myshopify.com"
+    },
+    "caller": "agent",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "demo.myshopify.com"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "demo.myshopify.com"
+    },
+    "caller": "automation",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "demo.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "Shopify",
+      "resource": "demo.myshopify.com",
+      "status": "ok",
+      "from": "2026-01-31T00:00:00Z",
+      "to": "2026-04-01T00:00:00Z",
+      "page": 1,
+      "items": [
+        {
+          "id": "123",
+          "number": 1001,
+          "createdAt": "2026-01-31T00:00:00Z",
+          "updatedAt": "2026-03-31T00:00:00Z",
+          "amount": "1000000000000000.05",
+          "currency": "CAD",
+          "payment": "PARTIALLY_REFUNDED",
+          "fulfillment": "ON_HOLD",
+          "url": "https://demo.myshopify.com/admin/orders/123",
+          "customer": "excluded"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "demo.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "Shopify",
+      "resource": "demo.myshopify.com",
+      "status": "ok",
+      "from": "2026-01-31T00:00:00Z",
+      "to": "2026-04-01T00:00:00Z",
+      "page": 1,
+      "items": [
+        {
+          "id": "123",
+          "number": 1001,
+          "createdAt": "2026-01-31T00:00:00Z",
+          "updatedAt": "2026-03-31T00:00:00Z",
+          "amount": "1000000000000000.05",
+          "currency": "CAD",
+          "payment": "PARTIALLY_REFUNDED",
+          "fulfillment": "ON_HOLD",
+          "url": "https://demo.myshopify.com/admin/orders/123",
+          "email": "excluded"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "demo.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "Shopify",
+      "resource": "demo.myshopify.com",
+      "status": "ok",
+      "from": "2026-01-31T00:00:00Z",
+      "to": "2026-04-01T00:00:00Z",
+      "page": 1,
+      "items": [
+        {
+          "id": "123",
+          "number": 1001,
+          "createdAt": "2026-01-31T00:00:00Z",
+          "updatedAt": "2026-03-31T00:00:00Z",
+          "amount": "1000000000000000.05",
+          "currency": "CAD",
+          "payment": "PARTIALLY_REFUNDED",
+          "fulfillment": "ON_HOLD",
+          "url": "https://demo.myshopify.com/admin/orders/123",
+          "phone": "excluded"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "demo.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "Shopify",
+      "resource": "demo.myshopify.com",
+      "status": "ok",
+      "from": "2026-01-31T00:00:00Z",
+      "to": "2026-04-01T00:00:00Z",
+      "page": 1,
+      "items": [
+        {
+          "id": "123",
+          "number": 1001,
+          "createdAt": "2026-01-31T00:00:00Z",
+          "updatedAt": "2026-03-31T00:00:00Z",
+          "amount": "1000000000000000.05",
+          "currency": "CAD",
+          "payment": "PARTIALLY_REFUNDED",
+          "fulfillment": "ON_HOLD",
+          "url": "https://demo.myshopify.com/admin/orders/123",
+          "address": "excluded"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "demo.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "Shopify",
+      "resource": "demo.myshopify.com",
+      "status": "ok",
+      "from": "2026-01-31T00:00:00Z",
+      "to": "2026-04-01T00:00:00Z",
+      "page": 1,
+      "items": [
+        {
+          "id": "123",
+          "number": 1001,
+          "createdAt": "2026-01-31T00:00:00Z",
+          "updatedAt": "2026-03-31T00:00:00Z",
+          "amount": "1000000000000000.05",
+          "currency": "CAD",
+          "payment": "PARTIALLY_REFUNDED",
+          "fulfillment": "ON_HOLD",
+          "url": "https://demo.myshopify.com/admin/orders/123",
+          "shippingAddress": "excluded"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "demo.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "Shopify",
+      "resource": "demo.myshopify.com",
+      "status": "ok",
+      "from": "2026-01-31T00:00:00Z",
+      "to": "2026-04-01T00:00:00Z",
+      "page": 1,
+      "items": [
+        {
+          "id": "123",
+          "number": 1001,
+          "createdAt": "2026-01-31T00:00:00Z",
+          "updatedAt": "2026-03-31T00:00:00Z",
+          "amount": "1000000000000000.05",
+          "currency": "CAD",
+          "payment": "PARTIALLY_REFUNDED",
+          "fulfillment": "ON_HOLD",
+          "url": "https://demo.myshopify.com/admin/orders/123",
+          "name": "excluded"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "demo.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "Shopify",
+      "resource": "demo.myshopify.com",
+      "status": "ok",
+      "from": "2026-01-31T00:00:00Z",
+      "to": "2026-04-01T00:00:00Z",
+      "page": 1,
+      "items": [
+        {
+          "id": "123",
+          "number": 1001,
+          "createdAt": "2026-01-31T00:00:00Z",
+          "updatedAt": "2026-03-31T00:00:00Z",
+          "amount": "1000000000000000.05",
+          "currency": "CAD",
+          "payment": "PARTIALLY_REFUNDED",
+          "fulfillment": "ON_HOLD",
+          "url": "https://demo.myshopify.com/admin/orders/123",
+          "billingAddress": "excluded"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "demo.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "Shopify",
+      "resource": "demo.myshopify.com",
+      "status": "ok",
+      "from": "2026-01-31T00:00:00Z",
+      "to": "2026-04-01T00:00:00Z",
+      "page": 1,
+      "items": [
+        {
+          "id": "123",
+          "number": 1001,
+          "createdAt": "2026-01-31T00:00:00Z",
+          "updatedAt": "2026-03-31T00:00:00Z",
+          "amount": "1000000000000000.05",
+          "currency": "CAD",
+          "payment": "PARTIALLY_REFUNDED",
+          "fulfillment": "ON_HOLD",
+          "url": "https://demo.myshopify.com/admin/orders/123",
+          "note": "excluded"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "demo.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "Shopify",
+      "resource": "demo.myshopify.com",
+      "status": "ok",
+      "from": "2026-01-31T00:00:00Z",
+      "to": "2026-04-01T00:00:00Z",
+      "page": 1,
+      "items": [
+        {
+          "id": "123",
+          "number": 1001,
+          "createdAt": "2026-01-31T00:00:00Z",
+          "updatedAt": "2026-03-31T00:00:00Z",
+          "amount": "1000000000000000.05",
+          "currency": "CAD",
+          "payment": "PARTIALLY_REFUNDED",
+          "fulfillment": "ON_HOLD",
+          "url": "https://demo.myshopify.com/admin/orders/123",
+          "token": "excluded"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "demo.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "Shopify",
+      "resource": "demo.myshopify.com",
+      "status": "ok",
+      "from": "2026-01-31T00:00:00Z",
+      "to": "2026-04-01T00:00:00Z",
+      "page": 1,
+      "items": [
+        {
+          "id": "123",
+          "number": 1001,
+          "createdAt": "2026-01-31T00:00:00Z",
+          "updatedAt": "2026-03-31T00:00:00Z",
+          "amount": "1000000000000000.05",
+          "currency": "CAD",
+          "payment": "PARTIALLY_REFUNDED",
+          "fulfillment": "ON_HOLD",
+          "url": "https://demo.myshopify.com/admin/orders/123",
+          "accessToken": "excluded"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "demo.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "Shopify",
+      "resource": "demo.myshopify.com",
+      "status": "ok",
+      "from": "2026-01-31T00:00:00Z",
+      "to": "2026-04-01T00:00:00Z",
+      "page": 1,
+      "items": [
+        {
+          "id": "123",
+          "number": 1001,
+          "createdAt": "2026-01-31T00:00:00Z",
+          "updatedAt": "2026-03-31T00:00:00Z",
+          "amount": "1000000000000000.05",
+          "currency": "CAD",
+          "payment": "PARTIALLY_REFUNDED",
+          "fulfillment": "ON_HOLD",
+          "url": "https://demo.myshopify.com/admin/orders/123",
+          "lineItems": "excluded"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "demo.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "Shopify",
+      "resource": "demo.myshopify.com",
+      "status": "ok",
+      "from": "2026-01-31T00:00:00Z",
+      "to": "2026-04-01T00:00:00Z",
+      "page": 1,
+      "items": [
+        {
+          "id": "123",
+          "number": 1001,
+          "createdAt": "2026-01-31T00:00:00Z",
+          "updatedAt": "2026-03-31T00:00:00Z",
+          "currency": "CAD",
+          "payment": "PARTIALLY_REFUNDED",
+          "fulfillment": "ON_HOLD",
+          "url": "https://demo.myshopify.com/admin/orders/123"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "demo.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "Shopify",
+      "resource": "demo.myshopify.com",
+      "status": "ok",
+      "from": "2026-01-31T00:00:00Z",
+      "to": "2026-04-01T00:00:00Z",
+      "page": 1,
+      "items": [
+        {
+          "id": "123",
+          "number": 1001,
+          "createdAt": "2026-01-31T00:00:00Z",
+          "updatedAt": "2026-03-31T00:00:00Z",
+          "amount": "1000000000000000.05",
+          "payment": "PARTIALLY_REFUNDED",
+          "fulfillment": "ON_HOLD",
+          "url": "https://demo.myshopify.com/admin/orders/123"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "demo.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "Shopify",
+      "resource": "demo.myshopify.com",
+      "status": "ok",
+      "from": "2026-01-31T00:00:00Z",
+      "to": "2026-04-01T00:00:00Z",
+      "page": 1,
+      "items": [
+        {
+          "id": "123",
+          "number": 1001,
+          "createdAt": "2026-01-31T00:00:00Z",
+          "updatedAt": "2026-03-31T00:00:00Z",
+          "amount": "1000000000000000.05",
+          "currency": "CAD",
+          "payment": "PARTIALLY_REFUNDED",
+          "url": "https://demo.myshopify.com/admin/orders/123"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "demo.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "deny",
+    "output": {
+      "source": "Shopify",
+      "resource": "demo.myshopify.com",
+      "status": "ok",
+      "from": "2026-01-31T00:00:00Z",
+      "to": "2026-04-01T00:00:00Z",
+      "page": 1,
+      "items": [
+        {
+          "id": "123",
+          "createdAt": "2026-01-31T00:00:00Z",
+          "updatedAt": "2026-03-31T00:00:00Z",
+          "amount": "1000000000000000.05",
+          "currency": "CAD",
+          "payment": "PARTIALLY_REFUNDED",
+          "fulfillment": "ON_HOLD",
+          "url": "https://demo.myshopify.com/admin/orders/123"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "demo.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "demo.myshopify.com",
+      "status": "partial",
+      "from": "2026-01-31T00:00:00Z",
+      "to": "2026-04-01T00:00:00Z",
+      "page": 1,
+      "items": [
+        {
+          "id": "123",
+          "number": 1001,
+          "createdAt": "2026-01-31T00:00:00Z",
+          "updatedAt": "2026-03-31T00:00:00Z",
+          "amount": "1000000000000000.05",
+          "currency": "CAD",
+          "fulfillment": "ON_HOLD",
+          "url": "https://demo.myshopify.com/admin/orders/123"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "products",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "products",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "offline",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 0,
+      "unknown": 0,
+      "untracked": 0,
+      "items": []
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "products",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "rateLimited",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 0,
+      "unknown": 0,
+      "untracked": 0,
+      "items": [],
+      "retryAfter": 17
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "products",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "empty",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 0,
+      "unknown": 0,
+      "untracked": 0,
+      "items": []
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "variants",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "product": "12"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "variants",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "product": "12"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "offline",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 0,
+      "unknown": 0,
+      "untracked": 0,
+      "items": []
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "variants",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "product": "12"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "rateLimited",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 0,
+      "unknown": 0,
+      "untracked": 0,
+      "items": [],
+      "retryAfter": 17
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "variants",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "product": "12"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "empty",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 0,
+      "unknown": 0,
+      "untracked": 0,
+      "items": []
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "inventory",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "inventory",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "offline",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 0,
+      "unknown": 0,
+      "untracked": 0,
+      "items": []
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "inventory",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "rateLimited",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 0,
+      "unknown": 0,
+      "untracked": 0,
+      "items": [],
+      "retryAfter": 17
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "inventory",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "empty",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 0,
+      "unknown": 0,
+      "untracked": 0,
+      "items": []
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "locations",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "locations",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "offline",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 0,
+      "unknown": 0,
+      "untracked": 0,
+      "items": []
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "locations",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "rateLimited",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 0,
+      "unknown": 0,
+      "untracked": 0,
+      "items": [],
+      "retryAfter": 17
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "locations",
+    "input": {
+      "resource": "sample-shop.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "empty",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 0,
+      "unknown": 0,
+      "untracked": 0,
+      "items": []
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "levels",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "item": "21"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "levels",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "item": "21"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "offline",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 0,
+      "unknown": 0,
+      "untracked": 0,
+      "items": []
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "levels",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "item": "21"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "rateLimited",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 0,
+      "unknown": 0,
+      "untracked": 0,
+      "items": [],
+      "retryAfter": 17
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "levels",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "item": "21"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "empty",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 0,
+      "unknown": 0,
+      "untracked": 0,
+      "items": []
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "low",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "location": "11"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "low",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "location": "11"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "offline",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 0,
+      "unknown": 0,
+      "untracked": 0,
+      "items": [],
+      "location": "11",
+      "threshold": 5
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "low",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "location": "11"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "rateLimited",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 0,
+      "unknown": 0,
+      "untracked": 0,
+      "items": [],
+      "location": "11",
+      "threshold": 5,
+      "retryAfter": 17
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "low",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "location": "11"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "empty",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 0,
+      "unknown": 0,
+      "untracked": 0,
+      "items": [],
+      "location": "11",
+      "threshold": 5
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "demo.myshopify.com"
+    },
+    "caller": "script",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "demo.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "demo.myshopify.com",
+      "status": "offline",
+      "from": "2026-01-31T00:00:00Z",
+      "to": "2026-04-01T00:00:00Z",
+      "page": 1,
+      "items": []
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "demo.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "demo.myshopify.com",
+      "status": "rateLimited",
+      "from": "2026-01-31T00:00:00Z",
+      "to": "2026-04-01T00:00:00Z",
+      "page": 1,
+      "items": [],
+      "retryAfter": 17
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "demo.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "demo.myshopify.com",
+      "status": "empty",
+      "from": "2026-01-31T00:00:00Z",
+      "to": "2026-04-01T00:00:00Z",
+      "page": 1,
+      "items": []
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "low",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "location": "11"
+    },
+    "caller": "widget",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "partial",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 4,
+      "unknown": 2,
+      "untracked": 1,
+      "items": [
+        {
+          "id": "11",
+          "title": "Variant",
+          "item": "21",
+          "tracked": true,
+          "updated": "2026-10-01T01:23:45Z",
+          "product": "12",
+          "url": "https://sample-shop.myshopify.com/admin/products/12/variants/11",
+          "sku": "SKU",
+          "location": "11",
+          "available": -1,
+          "onHand": 2,
+          "state": "known"
+        },
+        {
+          "id": "13",
+          "title": "Variant 2",
+          "item": "24",
+          "tracked": true,
+          "updated": "2026-10-01T01:23:45Z",
+          "product": "12",
+          "url": "https://sample-shop.myshopify.com/admin/products/12/variants/13",
+          "sku": "SKU",
+          "location": "11",
+          "available": 0,
+          "state": "unknown"
+        }
+      ],
+      "location": "11",
+      "threshold": 5,
+      "warehouse": "East",
+      "next": 2
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "low",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "location": "11"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "partial",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 4,
+      "unknown": 2,
+      "untracked": 1,
+      "items": [
+        {
+          "id": "11",
+          "title": "Variant",
+          "item": "21",
+          "tracked": true,
+          "updated": "2026-10-01T01:23:45Z",
+          "product": "12",
+          "url": "https://sample-shop.myshopify.com/admin/products/12/variants/11",
+          "sku": "SKU",
+          "location": "11",
+          "available": -1,
+          "onHand": 2,
+          "state": "known"
+        },
+        {
+          "id": "13",
+          "title": "Variant 2",
+          "item": "24",
+          "tracked": true,
+          "updated": "2026-10-01T01:23:45Z",
+          "product": "12",
+          "url": "https://sample-shop.myshopify.com/admin/products/12/variants/13",
+          "sku": "SKU",
+          "location": "11",
+          "available": 0,
+          "state": "unknown"
+        }
+      ],
+      "location": "11",
+      "threshold": 5,
+      "warehouse": "East",
+      "next": 2
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "levels",
+    "input": {
+      "resource": "sample-shop.myshopify.com",
+      "item": "21"
+    },
+    "caller": "view",
+    "expect": "accept",
+    "output": {
+      "source": "Shopify",
+      "resource": "sample-shop.myshopify.com",
+      "status": "partial",
+      "asOf": "2026-10-01T01:23:45Z",
+      "page": 1,
+      "checked": 2,
+      "unknown": 1,
+      "untracked": 0,
+      "items": [
+        {
+          "id": "11",
+          "title": "East",
+          "location": "11",
+          "active": true,
+          "url": "https://sample-shop.myshopify.com/admin/settings/locations/11",
+          "item": "21",
+          "tracked": true,
+          "updated": "2026-10-01T01:23:45Z",
+          "available": -1,
+          "onHand": 2,
+          "state": "known"
+        },
+        {
+          "id": "17",
+          "title": "West",
+          "location": "17",
+          "active": true,
+          "url": "https://sample-shop.myshopify.com/admin/settings/locations/17",
+          "item": "21",
+          "tracked": true,
+          "updated": "2026-10-01T01:23:45Z",
+          "onHand": 6,
+          "state": "unknown"
+        }
+      ],
+      "tracked": true
+    }
+  },
+  {
+    "connector": "shopify",
+    "operation": "products",
+    "input": {
+      "resource": ".myshopify.com"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "products",
+    "input": {
+      "resource": "a.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "shopify",
+    "operation": "products",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "shopify",
+    "operation": "products",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": ".myshopify.com"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "a.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "low",
+    "input": {
+      "resource": ".myshopify.com",
+      "location": "11"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "low",
+    "input": {
+      "resource": "a.myshopify.com",
+      "location": "11"
+    },
+    "caller": "widget",
+    "expect": "accept"
+  },
+  {
+    "connector": "shopify",
+    "operation": "low",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.myshopify.com",
+      "location": "11"
+    },
+    "caller": "widget",
+    "expect": "accept"
+  },
+  {
+    "connector": "shopify",
+    "operation": "low",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.myshopify.com",
+      "location": "11"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  }
+]
