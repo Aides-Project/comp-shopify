@@ -1,0 +1,397 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.shopify.name",
+  "accessibility": "@l10n:page.accessibility",
+  "emptyState": "@l10n:page.empty",
+  "errorState": "@l10n:page.error",
+  "state": {
+    "resource": "",
+    "product": "",
+    "item": "",
+    "location": "",
+    "threshold": "5",
+    "days": "60",
+    "page": "1"
+  },
+  "actions": [
+    {
+      "id": "products",
+      "operation": "products",
+      "name": "@l10n:page.action.products",
+      "input": {
+        "resource": "$state.resource",
+        "page": "$state.page"
+      }
+    },
+    {
+      "id": "variants",
+      "operation": "variants",
+      "name": "@l10n:page.action.variants",
+      "input": {
+        "resource": "$state.resource",
+        "product": "$state.product",
+        "page": "$state.page"
+      }
+    },
+    {
+      "id": "inventory",
+      "operation": "inventory",
+      "name": "@l10n:page.action.inventory",
+      "input": {
+        "resource": "$state.resource",
+        "page": "$state.page"
+      }
+    },
+    {
+      "id": "locations",
+      "operation": "locations",
+      "name": "@l10n:page.action.locations",
+      "input": {
+        "resource": "$state.resource",
+        "page": "$state.page"
+      }
+    },
+    {
+      "id": "levels",
+      "operation": "levels",
+      "name": "@l10n:page.action.levels",
+      "input": {
+        "resource": "$state.resource",
+        "item": "$state.item",
+        "page": "$state.page"
+      }
+    },
+    {
+      "id": "low",
+      "operation": "low",
+      "name": "@l10n:page.action.low",
+      "input": {
+        "resource": "$state.resource",
+        "location": "$state.location",
+        "threshold": "$state.threshold",
+        "page": "$state.page"
+      }
+    },
+    {
+      "id": "orders",
+      "operation": "orders",
+      "name": "@l10n:page.action.orders",
+      "input": {
+        "resource": "$state.resource",
+        "days": "$state.days",
+        "page": "$state.page"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "text",
+      "text": "@l10n:page.help.start"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.help.stock"
+    },
+    {
+      "type": "result",
+      "action": "products",
+      "title": "@l10n:page.action.products",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "id",
+        "state",
+        "updated",
+        "url"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.column.productName"
+        },
+        "id": {
+          "label": "@l10n:page.column.product"
+        },
+        "state": {
+          "label": "@l10n:page.column.productState"
+        },
+        "updated": {
+          "label": "@l10n:page.column.updated",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "url": {
+          "label": "@l10n:page.column.original"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "variants",
+      "title": "@l10n:page.action.variants",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "id",
+        "sku",
+        "item",
+        "tracked",
+        "product",
+        "updated",
+        "url"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.column.variantName"
+        },
+        "id": {
+          "label": "@l10n:page.column.variant"
+        },
+        "sku": {
+          "label": "@l10n:page.column.sku"
+        },
+        "item": {
+          "label": "@l10n:page.column.item"
+        },
+        "tracked": {
+          "label": "@l10n:page.column.tracked"
+        },
+        "product": {
+          "label": "@l10n:page.column.product"
+        },
+        "updated": {
+          "label": "@l10n:page.column.updated",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "url": {
+          "label": "@l10n:page.column.original"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "inventory",
+      "title": "@l10n:page.action.inventory",
+      "itemsKey": "items",
+      "fields": [
+        "item",
+        "sku",
+        "tracked",
+        "updated"
+      ],
+      "columns": {
+        "item": {
+          "label": "@l10n:page.column.item"
+        },
+        "sku": {
+          "label": "@l10n:page.column.sku"
+        },
+        "tracked": {
+          "label": "@l10n:page.column.tracked"
+        },
+        "updated": {
+          "label": "@l10n:page.column.updated",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "locations",
+      "title": "@l10n:page.action.locations",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "location",
+        "active",
+        "url"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.column.locationName"
+        },
+        "location": {
+          "label": "@l10n:page.column.location"
+        },
+        "active": {
+          "label": "@l10n:page.column.active"
+        },
+        "url": {
+          "label": "@l10n:page.column.original"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "levels",
+      "title": "@l10n:page.action.levels",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "location",
+        "available",
+        "onHand",
+        "state",
+        "tracked",
+        "active",
+        "item",
+        "updated",
+        "url"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.column.locationName"
+        },
+        "location": {
+          "label": "@l10n:page.column.location"
+        },
+        "available": {
+          "label": "@l10n:page.column.available",
+          "format": "decimal",
+          "scale": 0
+        },
+        "onHand": {
+          "label": "@l10n:page.column.onHand",
+          "format": "decimal",
+          "scale": 0
+        },
+        "state": {
+          "label": "@l10n:page.column.state"
+        },
+        "tracked": {
+          "label": "@l10n:page.column.tracked"
+        },
+        "active": {
+          "label": "@l10n:page.column.levelActive"
+        },
+        "item": {
+          "label": "@l10n:page.column.item"
+        },
+        "updated": {
+          "label": "@l10n:page.column.updated",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "url": {
+          "label": "@l10n:page.column.original"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "low",
+      "title": "@l10n:page.action.low",
+      "itemsKey": "items",
+      "fields": [
+        "title",
+        "id",
+        "sku",
+        "available",
+        "onHand",
+        "state",
+        "item",
+        "location",
+        "product",
+        "updated"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:page.column.variantName"
+        },
+        "id": {
+          "label": "@l10n:page.column.variant"
+        },
+        "sku": {
+          "label": "@l10n:page.column.sku"
+        },
+        "available": {
+          "label": "@l10n:page.column.available",
+          "format": "decimal",
+          "scale": 0
+        },
+        "onHand": {
+          "label": "@l10n:page.column.onHand",
+          "format": "decimal",
+          "scale": 0
+        },
+        "state": {
+          "label": "@l10n:page.column.state"
+        },
+        "item": {
+          "label": "@l10n:page.column.item"
+        },
+        "location": {
+          "label": "@l10n:page.column.location"
+        },
+        "product": {
+          "label": "@l10n:page.column.product"
+        },
+        "updated": {
+          "label": "@l10n:page.column.updated",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "orders",
+      "title": "@l10n:page.action.orders",
+      "itemsKey": "items",
+      "fields": [
+        "number",
+        "amount",
+        "currency",
+        "payment",
+        "fulfillment",
+        "createdAt",
+        "updatedAt",
+        "id",
+        "url"
+      ],
+      "columns": {
+        "number": {
+          "label": "@l10n:page.column.number"
+        },
+        "amount": {
+          "label": "@l10n:page.column.amount",
+          "format": "text"
+        },
+        "currency": {
+          "label": "@l10n:page.column.currency"
+        },
+        "payment": {
+          "label": "@l10n:page.column.payment"
+        },
+        "fulfillment": {
+          "label": "@l10n:page.column.fulfillment"
+        },
+        "createdAt": {
+          "label": "@l10n:page.column.createdAt",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "updatedAt": {
+          "label": "@l10n:page.column.updated",
+          "format": "dateTime",
+          "timeZone": "UTC"
+        },
+        "id": {
+          "label": "@l10n:page.column.order"
+        },
+        "url": {
+          "label": "@l10n:page.column.original"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.help.orders"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:page.help.panel"
+    }
+  ]
+}
