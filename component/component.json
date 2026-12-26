@@ -1,12 +1,64 @@
 {
   "schemaVersion": 1,
-  "id": "writing",
-  "name": "Writing",
+  "id": "shopify",
+  "name": "Shopify",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Polish a paragraph while preserving its meaning.",
+  "minAidesVersion": "0.8.3",
+  "description": "Compare stock across Shopify locations and review recent orders with separate approval.",
   "license": "MIT",
+  "keywords": [
+    "stock",
+    "inventory",
+    "warehouse",
+    "SKU",
+    "variant",
+    "orders",
+    "库存",
+    "仓库",
+    "商品变体",
+    "订单"
+  ],
+  "connectors": [
+    {
+      "id": "shopify",
+      "name": "Shopify store",
+      "entry": "connector/shopify.json"
+    }
+  ],
+  "views": [
+    {
+      "id": "shopify",
+      "name": "Shopify stock and orders",
+      "entry": "views/shopify.json",
+      "requires": [
+        "connector:shopify"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "shopify",
+      "name": "Shopify low stock",
+      "entry": "widgets/shopify.json",
+      "requires": [
+        "connector:shopify"
+      ]
+    }
+  ],
   "skills": [
-    { "id": "example", "name": "Edit prose", "entry": "skills/example/SKILL.md" }
+    {
+      "id": "shopify",
+      "name": "Check low stock by warehouse",
+      "description": "Learn how to find variants below five available units per location in the Shopify view. The guide cannot read your store.",
+      "entry": "skills/shopify/SKILL.md",
+      "aliases": [
+        "Shopify low stock guide",
+        "Shopify 分仓低库存指南"
+      ],
+      "examples": [
+        "How do I list variants with fewer than five units available at each warehouse?",
+        "按仓库列出可售少于五件的变体。"
+      ]
+    }
   ]
 }
