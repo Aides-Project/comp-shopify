@@ -82,6 +82,16 @@ try {
   await change('join', membership)
   const entry = 'shopify'
   const [installed] = (await catalog()).installations
+  const local = file => JSON.parse(readFileSync(new URL('../component/' + file + '.json', import.meta.url)))
+  assert.deepEqual(installed.languages, ['en', 'zh-Hans'])
+  for (const lang of installed.languages) {
+    const messages = local('locales/' + lang)
+    for (const key of ['connector.shopify.resourceHint', 'connector.shopify.name',
+      'skill.shopify.name', 'widget.shopify.name', 'view.shopify.name']) {
+      assert.equal(installed.locales[lang][key], messages[key])
+    }
+    assert.equal(installed.locales[lang]['page.action.orders'], undefined)
+  }
   const consent = installed.connectors.shopify.purposeUses
   const operations = ['products', 'variants', 'inventory', 'locations', 'levels', 'low', 'orders']
   assert.deepEqual(Object.keys(consent).sort(), operations.toSorted())
@@ -90,7 +100,7 @@ try {
   assert.ok(['missingReview', 'untrustedComponent', 'unregistered'].includes(auth.availability))
   assert.equal(auth.manualScopes?.length ?? 0, 0)
   assert.ok(!auth.profiles.some(profile => profile.declaration === entry || profile.origin === 'https://shopify.invalid'))
-  const resource = 'sample-shop.myshopify.com'
+  const resource = 'a.myshopify.com'
   const binding = { area, installation, enabled: true, kind: 'connector', entry,
     operations, resources: [resource], dataPurposes: ['display'] }
   const unbound = await change('bind', { binding: { ...binding, connection: randomUUID().toUpperCase() } }, true)
@@ -101,7 +111,51 @@ try {
   assert.equal(connector.kind, 'connector')
   assert.ok(!connector.connection)
   assert.deepEqual(connector.operations.toSorted(), operations.toSorted())
+  const shared = { area, installation, entry, enabled: true, connector: connector.id }
+  const configuration = { resource, location: '9007199254740993', threshold: -2 }
+  const widget = { ...shared, kind: 'widget', configuration }
+  const invalid = []
+  for (const patch of [{ threshold: 1000000 }, { threshold: '5' }, { location: '' }, { days: 1 }]) {
+    invalid.push(await change('bind', { binding: { ...widget, configuration: { ...configuration, ...patch } } }, true))
+  }
+  assert.deepEqual((await catalog()).bindings.map(row => row.kind), ['connector'])
+  await change('bind', { binding: { ...shared, kind: 'view' } })
+  await change('bind', { binding: widget })
+  const active = await catalog()
+  const [pkg] = active.installations
+  assert.notEqual(pkg.localeStamp, installed.localeStamp)
+  for (const lang of installed.languages) {
+    const messages = local('locales/' + lang)
+    for (const key of ['page.action.orders', 'page.help.stock', 'tile.check', 'tile.thresholdHint']) {
+      assert.equal(pkg.locales[lang][key], messages[key])
+    }
+  }
+  const denials = []
+  for (const kind of ['widget', 'view']) {
+    const surface = active.bindings.find(row => row.kind === kind)
+    if (kind === 'widget') assert.deepEqual(surface.configuration, configuration)
+    const scope = { area, binding: surface.id, version: surface.version, presentationVersion: 4 }
+    assert.deepEqual((await api('page', scope)).page, local(kind + 's/shopify'))
+    for (const operation of ['orders', 'low', 'products']) {
+      const input = operation === 'low' ? configuration : operation === 'orders' ? { resource, days: 60 } : { resource }
+      const status = await api('invoke', { ...scope, operation, source: operation, input,
+        readOnly: kind === 'widget', timeZone: 'UTC', requestID: randomUUID(), locale: 'zh-Hans' }, true)
+      assert.equal(status, 403)
+      denials.push(kind + '/' + operation)
+    }
+    await change('remove', { binding: surface.id })
+    assert.equal(await api('page', scope, true), 403)
+  }
+  const [closed] = (await catalog()).installations
+  assert.notEqual(closed.localeStamp, pkg.localeStamp)
+  for (const lang of installed.languages) {
+    assert.equal(closed.locales[lang]['page.action.orders'], undefined)
+    assert.equal(closed.locales[lang]['tile.check'], undefined)
+  }
   await change('remove', { binding: connector.id })
+  await change('bind', { binding: { area, installation, kind: 'skill', entry, enabled: true } })
+  assert.deepEqual((await catalog()).bindings.map(row => row.kind), ['skill'])
+  console.log({ languages: installed.languages, invalid, denials, standaloneGuide: true })
   await change('leave', membership)
   await change('uninstall', { installation })
   const final = await catalog()
