@@ -2240,5 +2240,117 @@
       ],
       "tracked": true
     }
+  },
+  {
+    "connector": "shopify",
+    "operation": "products",
+    "input": {
+      "resource": ".myshopify.com"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "products",
+    "input": {
+      "resource": "a.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "shopify",
+    "operation": "products",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "shopify",
+    "operation": "products",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": ".myshopify.com"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "a.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "accept"
+  },
+  {
+    "connector": "shopify",
+    "operation": "orders",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.myshopify.com"
+    },
+    "caller": "view",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "low",
+    "input": {
+      "resource": ".myshopify.com",
+      "location": "11"
+    },
+    "caller": "widget",
+    "expect": "deny"
+  },
+  {
+    "connector": "shopify",
+    "operation": "low",
+    "input": {
+      "resource": "a.myshopify.com",
+      "location": "11"
+    },
+    "caller": "widget",
+    "expect": "accept"
+  },
+  {
+    "connector": "shopify",
+    "operation": "low",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.myshopify.com",
+      "location": "11"
+    },
+    "caller": "widget",
+    "expect": "accept"
+  },
+  {
+    "connector": "shopify",
+    "operation": "low",
+    "input": {
+      "resource": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.myshopify.com",
+      "location": "11"
+    },
+    "caller": "widget",
+    "expect": "deny"
   }
 ]

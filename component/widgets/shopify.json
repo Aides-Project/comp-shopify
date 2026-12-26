@@ -13,7 +13,7 @@
         "description": "@l10n:tile.shopHint",
         "type": "string",
         "format": "resource",
-        "minLength": 16,
+        "minLength": 15,
         "maxLength": 77
       },
       "location": {

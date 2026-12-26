@@ -24,7 +24,7 @@
         "properties": {
           "resource": {
             "type": "string",
-            "minLength": 16,
+            "minLength": 15,
             "maxLength": 77,
             "format": "resource"
           },
@@ -50,7 +50,7 @@
           },
           "resource": {
             "type": "string",
-            "minLength": 16,
+            "minLength": 15,
             "maxLength": 77,
             "format": "resource"
           },
@@ -190,7 +190,7 @@
         "properties": {
           "resource": {
             "type": "string",
-            "minLength": 16,
+            "minLength": 15,
             "maxLength": 77,
             "format": "resource"
           },
@@ -222,7 +222,7 @@
           },
           "resource": {
             "type": "string",
-            "minLength": 16,
+            "minLength": 15,
             "maxLength": 77,
             "format": "resource"
           },
@@ -373,7 +373,7 @@
         "properties": {
           "resource": {
             "type": "string",
-            "minLength": 16,
+            "minLength": 15,
             "maxLength": 77,
             "format": "resource"
           },
@@ -399,7 +399,7 @@
           },
           "resource": {
             "type": "string",
-            "minLength": 16,
+            "minLength": 15,
             "maxLength": 77,
             "format": "resource"
           },
@@ -538,7 +538,7 @@
         "properties": {
           "resource": {
             "type": "string",
-            "minLength": 16,
+            "minLength": 15,
             "maxLength": 77,
             "format": "resource"
           },
@@ -564,7 +564,7 @@
           },
           "resource": {
             "type": "string",
-            "minLength": 16,
+            "minLength": 15,
             "maxLength": 77,
             "format": "resource"
           },
@@ -699,7 +699,7 @@
         "properties": {
           "resource": {
             "type": "string",
-            "minLength": 16,
+            "minLength": 15,
             "maxLength": 77,
             "format": "resource"
           },
@@ -731,7 +731,7 @@
           },
           "resource": {
             "type": "string",
-            "minLength": 16,
+            "minLength": 15,
             "maxLength": 77,
             "format": "resource"
           },
@@ -904,7 +904,7 @@
         "properties": {
           "resource": {
             "type": "string",
-            "minLength": 16,
+            "minLength": 15,
             "maxLength": 77,
             "format": "resource"
           },
@@ -941,7 +941,7 @@
           },
           "resource": {
             "type": "string",
-            "minLength": 16,
+            "minLength": 15,
             "maxLength": 77,
             "format": "resource"
           },
@@ -1136,7 +1136,7 @@
           "resource": {
             "type": "string",
             "format": "resource",
-            "minLength": 16,
+            "minLength": 15,
             "maxLength": 77
           },
           "days": {
@@ -1167,7 +1167,7 @@
           "resource": {
             "type": "string",
             "format": "resource",
-            "minLength": 16,
+            "minLength": 15,
             "maxLength": 77
           },
           "status": {

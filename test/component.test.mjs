@@ -90,3 +90,18 @@ test('Every operation exercises allowed callers, denied callers and bounded reco
     }
   }
 })
+
+test('Every read and reply can carry a one-character shop or a full DNS label', () => {
+  const shape = { type: 'string', format: 'resource', minLength: 15, maxLength: 77 }
+  for (const op of shop.operations) {
+    assert.deepEqual(op.input.properties.resource, shape)
+    assert.deepEqual(op.output.properties.resource, shape)
+  }
+  for (const op of ['products', 'low', 'orders']) {
+    for (const size of [0, 1, 63, 64]) {
+      const match = size > 0 && size < 64 ? 'accept' : 'deny'
+      const domain = 'a'.repeat(size) + '.myshopify.com'
+      assert.ok(examples(op, match).some(row => row.input.resource === domain), op + ' ' + domain)
+    }
+  }
+})
