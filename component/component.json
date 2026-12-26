@@ -1,16 +1,28 @@
 {
   "schemaVersion": 1,
   "id": "shopify",
-  "name": "shopify",
+  "name": "Shopify",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Review authorized Shopify products, inventory and orders.",
+  "minAidesVersion": "0.8.3",
+  "description": "Compare stock across Shopify locations and review recent orders with separate approval.",
   "license": "MIT",
-  "skills": [
+  "keywords": [
+    "stock",
+    "inventory",
+    "warehouse",
+    "SKU",
+    "variant",
+    "orders",
+    "库存",
+    "仓库",
+    "商品变体",
+    "订单"
+  ],
+  "connectors": [
     {
-      "id": "example",
-      "name": "Edit prose",
-      "entry": "skills/example/SKILL.md"
+      "id": "shopify",
+      "name": "Shopify store",
+      "entry": "connector/shopify.json"
     }
   ]
 }
