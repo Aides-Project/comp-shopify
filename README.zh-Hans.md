@@ -45,9 +45,9 @@
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定工具版本](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26)内 cli/index.mts 的绝对路径。再用支持 serviceGroups 的受审候选 CLI 和 SDK 复跑[英文开发步骤](README.md#development)中的校验、测试、两种文档检查、打包和摘要核验。候选工具公开获准后才可更新工作流固定版本。
+使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)执行校验、测试、两种文档检查、打包和摘要核验。安装前确认 `inspect` 的 hostRequirements 包含 service v1、ecosystemServices v2 和 serviceGroups v1。
 
-使用候选 CLI 时，将 AIDES_DEBUG_SERVER 设为对应调试版 AidesServer 的绝对路径，运行 `node test/isolated.mjs dist/shopify-1.0.0.zip` 在临时工作区检查安装。真实接入前先查阅[授权与恢复](AUTHORIZATION.md)。预览双语正常、空白、出错和拒绝四种状态。先用合成响应验证固定的 Admin GraphQL 2026-10 查询。ZIP 只打包 component/ 下的文件。
+将 AIDES_DEBUG_SERVER 设为对应调试版 AidesServer 的绝对路径，运行 `node test/isolated.mjs dist/shopify-1.0.0.zip` 在临时工作区检查安装。真实接入前先查阅[授权与恢复](AUTHORIZATION.md)。预览双语正常、空白、出错和拒绝四种状态。先用合成响应验证固定的 Admin GraphQL 2026-10 查询。ZIP 只打包 component/ 下的文件。
 
 ## 参与贡献 {#contributing}
 
