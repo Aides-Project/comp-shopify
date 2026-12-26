@@ -1,0 +1,54 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.shopify.name",
+  "accessibility": "@l10n:tile.access",
+  "target": "shopify",
+  "emptyState": "@l10n:tile.empty",
+  "errorState": "@l10n:tile.error",
+  "configuration": {
+    "type": "object",
+    "properties": {
+      "resource": {
+        "title": "@l10n:tile.shop",
+        "description": "@l10n:tile.shopHint",
+        "type": "string",
+        "format": "resource",
+        "minLength": 16,
+        "maxLength": 77
+      },
+      "location": {
+        "title": "@l10n:tile.location",
+        "description": "@l10n:tile.locationHint",
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 20
+      },
+      "threshold": {
+        "title": "@l10n:tile.threshold",
+        "description": "@l10n:tile.thresholdHint",
+        "type": "integer",
+        "minimum": -999999,
+        "maximum": 999999,
+        "default": 5
+      }
+    },
+    "required": ["resource", "location", "threshold"],
+    "additionalProperties": false
+  },
+  "dataSources": [
+    {
+      "id": "low",
+      "operation": "low",
+      "name": "@l10n:tile.check",
+      "input": {
+        "resource": "$state.resource",
+        "location": "$state.location",
+        "threshold": "$state.threshold"
+      }
+    }
+  ],
+  "layout": [
+    { "type": "text", "text": "@l10n:tile.coverage" },
+    { "type": "text", "text": "@l10n:tile.upgrade" }
+  ]
+}
