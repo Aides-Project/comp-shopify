@@ -1,0 +1,1320 @@
+{
+  "connections": [
+    {
+      "id": "shopify",
+      "origin": "https://shopify.invalid"
+    }
+  ],
+  "resources": [
+    {
+      "id": "shop",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "products",
+      "name": "Browse products",
+      "aliases": [
+        "查看商品"
+      ],
+      "description": "Open a product or use its numeric ID to see variants.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 15,
+            "maxLength": 77,
+            "format": "resource"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "Shopify"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 15,
+            "maxLength": 77,
+            "format": "resource"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "empty",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "next": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 10
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400
+          },
+          "checked": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 25
+          },
+          "unknown": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 25
+          },
+          "untracked": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 25
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 25,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "ACTIVE",
+                    "DRAFT",
+                    "ARCHIVED",
+                    "UNLISTED"
+                  ]
+                },
+                "updated": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "url": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 192
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "state",
+                "updated",
+                "url"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "source",
+          "resource",
+          "status",
+          "asOf",
+          "page",
+          "checked",
+          "unknown",
+          "untracked",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "shopify",
+      "resources": [
+        "shop"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "shopify"
+        }
+      }
+    },
+    {
+      "id": "variants",
+      "name": "View product variants",
+      "aliases": [
+        "查看商品变体"
+      ],
+      "description": "Enter a product ID to see variant IDs and inventory item IDs. SKUs may repeat.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 15,
+            "maxLength": 77,
+            "format": "resource"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "product": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          }
+        },
+        "required": [
+          "resource",
+          "product"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "Shopify"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 15,
+            "maxLength": 77,
+            "format": "resource"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "empty",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "next": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 10
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400
+          },
+          "checked": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 25
+          },
+          "unknown": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 25
+          },
+          "untracked": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 25
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 25,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "item": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "tracked": {
+                  "type": "boolean"
+                },
+                "updated": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "product": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "url": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 192
+                },
+                "sku": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "product",
+                "item",
+                "tracked",
+                "updated",
+                "url"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "source",
+          "resource",
+          "status",
+          "asOf",
+          "page",
+          "checked",
+          "unknown",
+          "untracked",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "shopify",
+      "resources": [
+        "shop"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "shopify"
+        }
+      }
+    },
+    {
+      "id": "inventory",
+      "name": "Browse inventory items",
+      "aliases": [
+        "查看库存项"
+      ],
+      "description": "Inspect tracking status and use the inventory item ID to view stock by location.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 15,
+            "maxLength": 77,
+            "format": "resource"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "Shopify"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 15,
+            "maxLength": 77,
+            "format": "resource"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "empty",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "next": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 10
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400
+          },
+          "checked": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 25
+          },
+          "unknown": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 25
+          },
+          "untracked": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 25
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 25,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "item": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "tracked": {
+                  "type": "boolean"
+                },
+                "updated": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "sku": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "item",
+                "tracked",
+                "updated"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "source",
+          "resource",
+          "status",
+          "asOf",
+          "page",
+          "checked",
+          "unknown",
+          "untracked",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "shopify",
+      "resources": [
+        "shop"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "shopify"
+        }
+      }
+    },
+    {
+      "id": "locations",
+      "name": "Find inventory locations",
+      "aliases": [
+        "查看库存地点"
+      ],
+      "description": "Choose a visible active location by its numeric ID, even if the names match.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 15,
+            "maxLength": 77,
+            "format": "resource"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "Shopify"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 15,
+            "maxLength": 77,
+            "format": "resource"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "empty",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "next": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 10
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400
+          },
+          "checked": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 25
+          },
+          "unknown": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 25
+          },
+          "untracked": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 25
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 25,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "location": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "active": {
+                  "type": "boolean"
+                },
+                "url": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 192
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "location",
+                "active",
+                "url"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "source",
+          "resource",
+          "status",
+          "asOf",
+          "page",
+          "checked",
+          "unknown",
+          "untracked",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "shopify",
+      "resources": [
+        "shop"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "shopify"
+        }
+      }
+    },
+    {
+      "id": "levels",
+      "name": "Compare stock by location",
+      "aliases": [
+        "按地点对比库存"
+      ],
+      "description": "Compare available and on-hand quantities for an inventory item. Missing values are unknown.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 15,
+            "maxLength": 77,
+            "format": "resource"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "item": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          }
+        },
+        "required": [
+          "resource",
+          "item"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "Shopify"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 15,
+            "maxLength": 77,
+            "format": "resource"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "empty",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "next": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 10
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400
+          },
+          "checked": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 25
+          },
+          "unknown": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 25
+          },
+          "untracked": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 25
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 25,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "location": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "active": {
+                  "type": "boolean"
+                },
+                "url": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 192
+                },
+                "item": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "tracked": {
+                  "type": "boolean"
+                },
+                "updated": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "available": {
+                  "type": "integer",
+                  "minimum": -2147483648,
+                  "maximum": 2147483647
+                },
+                "onHand": {
+                  "type": "integer",
+                  "minimum": -2147483648,
+                  "maximum": 2147483647
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "known",
+                    "unknown",
+                    "inactive",
+                    "untracked"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "location",
+                "item",
+                "tracked",
+                "active",
+                "state",
+                "updated",
+                "url"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "tracked": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "source",
+          "resource",
+          "status",
+          "asOf",
+          "page",
+          "checked",
+          "unknown",
+          "untracked",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "shopify",
+      "resources": [
+        "shop"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "shopify"
+        }
+      }
+    },
+    {
+      "id": "low",
+      "name": "Find low stock",
+      "aliases": [
+        "查看低库存变体"
+      ],
+      "description": "Find variants below the available stock threshold at one location. Check each page. The default is 5 units.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 15,
+            "maxLength": 77,
+            "format": "resource"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "location": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "threshold": {
+            "type": "integer",
+            "minimum": -999999,
+            "maximum": 999999
+          }
+        },
+        "required": [
+          "resource",
+          "location"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "Shopify"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 15,
+            "maxLength": 77,
+            "format": "resource"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "empty",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "asOf": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "next": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 10
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400
+          },
+          "checked": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 25
+          },
+          "unknown": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 25
+          },
+          "untracked": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 25
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 25,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "item": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "tracked": {
+                  "type": "boolean"
+                },
+                "updated": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "product": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "url": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 192
+                },
+                "sku": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024
+                },
+                "location": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "available": {
+                  "type": "integer",
+                  "minimum": -2147483648,
+                  "maximum": 2147483647
+                },
+                "onHand": {
+                  "type": "integer",
+                  "minimum": -2147483648,
+                  "maximum": 2147483647
+                },
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "known",
+                    "unknown"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "product",
+                "item",
+                "tracked",
+                "location",
+                "available",
+                "state",
+                "updated",
+                "url"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "location": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20
+          },
+          "threshold": {
+            "type": "integer",
+            "minimum": -999999,
+            "maximum": 999999
+          },
+          "warehouse": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          }
+        },
+        "required": [
+          "source",
+          "resource",
+          "status",
+          "asOf",
+          "page",
+          "checked",
+          "unknown",
+          "untracked",
+          "items",
+          "threshold",
+          "location"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "shopify",
+      "resources": [
+        "shop"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "widget"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "shopify"
+        }
+      }
+    },
+    {
+      "id": "orders",
+      "name": "View recent orders",
+      "aliases": [
+        "查看近期订单"
+      ],
+      "description": "View up to 60 days of orders in the connected shop. Requires separate approval. Amounts are current order totals in shop currency.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "minLength": 15,
+            "maxLength": 77
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "resource"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "enum": [
+              "Shopify"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "format": "resource",
+            "minLength": 15,
+            "maxLength": 77
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "offline",
+              "rateLimited"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "to": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "next": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400
+          },
+          "items": {
+            "type": "array",
+            "maxItems": 25,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 20
+                },
+                "number": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2147483647
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "updatedAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "amount": {
+                  "type": "string",
+                  "format": "decimal"
+                },
+                "currency": {
+                  "type": "string",
+                  "minLength": 3,
+                  "maxLength": 3
+                },
+                "payment": {
+                  "type": "string",
+                  "enum": [
+                    "AUTHORIZED",
+                    "EXPIRED",
+                    "PAID",
+                    "PARTIALLY_PAID",
+                    "PARTIALLY_REFUNDED",
+                    "PENDING",
+                    "REFUNDED",
+                    "VOIDED"
+                  ]
+                },
+                "fulfillment": {
+                  "type": "string",
+                  "enum": [
+                    "FULFILLED",
+                    "FULFILLMENT_NOT_REQUIRED",
+                    "IN_PROGRESS",
+                    "ON_HOLD",
+                    "OPEN",
+                    "PARTIALLY_FULFILLED",
+                    "PENDING_FULFILLMENT",
+                    "REQUEST_DECLINED",
+                    "RESTOCKED",
+                    "SCHEDULED",
+                    "UNFULFILLED"
+                  ]
+                },
+                "url": {
+                  "type": "string",
+                  "maxLength": 128
+                }
+              },
+              "required": [
+                "id",
+                "number",
+                "createdAt",
+                "updatedAt",
+                "amount",
+                "currency",
+                "fulfillment",
+                "url"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "source",
+          "resource",
+          "status",
+          "from",
+          "to",
+          "page",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "connection": "shopify",
+      "resources": [
+        "shop"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "shopify"
+        }
+      }
+    }
+  ]
+}
