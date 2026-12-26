@@ -24,5 +24,41 @@
       "name": "Shopify store",
       "entry": "connector/shopify.json"
     }
+  ],
+  "views": [
+    {
+      "id": "shopify",
+      "name": "Shopify stock and orders",
+      "entry": "views/shopify.json",
+      "requires": [
+        "connector:shopify"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "shopify",
+      "name": "Shopify low stock",
+      "entry": "widgets/shopify.json",
+      "requires": [
+        "connector:shopify"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "shopify",
+      "name": "Check low stock by warehouse",
+      "description": "Learn how to find variants below five available units per location in the Shopify view. The guide cannot read your store.",
+      "entry": "skills/shopify/SKILL.md",
+      "aliases": [
+        "Shopify low stock guide",
+        "Shopify 分仓低库存指南"
+      ],
+      "examples": [
+        "How do I list variants with fewer than five units available at each warehouse?",
+        "按仓库列出可售少于五件的变体。"
+      ]
+    }
   ]
 }
