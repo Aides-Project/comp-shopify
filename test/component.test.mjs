@@ -1,15 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import manifest from '../component/component.json' with { type: 'json' }
-import shop from '../component/connector/shopify.json' with { type: 'json' }
+import shop from '../component/connectors/shopify.json' with { type: 'json' }
 import fixtures from './fixtures/contracts.json' with { type: 'json' }
 
 const operations = Object.fromEntries(shop.operations.map(op => [op.id, op]))
 const examples = (id, expect = 'accept') => fixtures.filter(row => row.operation === id && row.expect === expect)
 
 test('One reviewed store binding with seven read-only host operations', () => {
-  assert.deepEqual([manifest.id, manifest.version, manifest.minAidesVersion], ['shopify', '1.0.0', '0.8.3'])
-  assert.deepEqual(manifest.connectors, [{ id: 'shopify', name: 'Shopify store', entry: 'connector/shopify.json' }])
+  assert.deepEqual([manifest.id, manifest.version, manifest.minAidesVersion], ['shopify', '1.0.0', '0.8.6'])
+  assert.deepEqual(manifest.connectors, [{ id: 'shopify', name: 'Shopify store', entry: 'connectors/shopify.json' }])
   assert.deepEqual(shop.connections, [{ id: 'shopify', origin: 'https://shopify.invalid' }])
   assert.deepEqual(shop.resources, [{ id: 'shop', type: 'resource' }])
   for (const key of ['datasets', 'automations', 'events']) assert.ok(!Object.hasOwn(shop, key))

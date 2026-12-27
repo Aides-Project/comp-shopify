@@ -31,7 +31,7 @@ Ask “How do I list variants with fewer than five units available at each wareh
 
 ## Requirements
 
-Use Aides 0.8.3 or later with the Shopify panel and widget, presentation version 4, service v1, ecosystemServices v2 and serviceGroups v1 on the client and workspace host. Upgrade both endpoints if the controls are missing. The guide works without a store. Store reads require internet access, an authorized Shopify store user, a trusted package, a current reviewed sign-in service and an approved shop registration. With no registration, login stays unavailable.
+Use Aides 0.8.6 or later with the Shopify panel and widget, presentation version 4, service v1, ecosystemServices v2 and serviceGroups v1 on the client and workspace host. Upgrade both endpoints if the controls are missing. The guide works without a store. Store reads require internet access, an authorized Shopify store user, a trusted package, a current reviewed sign-in service and an approved shop registration. With no registration, login stays unavailable.
 
 Testing requires an approved [development store](https://shopify.dev/docs/apps/build/stores/development-stores). Shopify’s plan and service limits apply. This component initiates no purchase or plan change. [Distribution eligibility](https://shopify.dev/docs/apps/launch/distribution/select-distribution-method) and [protected customer data access](https://shopify.dev/docs/apps/launch/protected-customer-data) require separate checks.
 

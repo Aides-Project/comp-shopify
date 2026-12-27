@@ -3,7 +3,7 @@
   "id": "shopify",
   "name": "Shopify",
   "version": "1.0.0",
-  "minAidesVersion": "0.8.3",
+  "minAidesVersion": "0.8.6",
   "description": "Compare stock across Shopify locations and review recent orders with separate approval.",
   "license": "MIT",
   "keywords": [
@@ -22,7 +22,7 @@
     {
       "id": "shopify",
       "name": "Shopify store",
-      "entry": "connector/shopify.json"
+      "entry": "connectors/shopify.json"
     }
   ],
   "views": [

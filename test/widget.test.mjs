@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import widget from '../component/widgets/shopify.json' with { type: 'json' }
-import shop from '../component/connector/shopify.json' with { type: 'json' }
+import shop from '../component/connectors/shopify.json' with { type: 'json' }
 import cases from './fixtures/contracts.json' with { type: 'json' }
 
 const source = widget.dataSources[0]

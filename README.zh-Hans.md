@@ -31,7 +31,7 @@
 
 ## 使用条件 {#requirements}
 
-客户端和工作区主机需使用具备 Shopify 面板及小组件的 Aides 0.8.3 或更高版本，支持原生展示第 4 版、service v1、ecosystemServices v2 和 serviceGroups v1。缺少控件时，请升级两端。技能指引无需连接店铺。读取店铺需要网络、获准的 Shopify 用户、可信组件包、审核有效的登录服务和指定店铺注册。缺少注册时无法登录。
+客户端和工作区主机需使用具备 Shopify 面板及小组件的 Aides 0.8.6 或更高版本，支持原生展示第 4 版、service v1、ecosystemServices v2 和 serviceGroups v1。缺少控件时，请升级两端。技能指引无需连接店铺。读取店铺需要网络、获准的 Shopify 用户、可信组件包、审核有效的登录服务和指定店铺注册。缺少注册时无法登录。
 
 测试需有获准的[开发店](https://shopify.dev/docs/apps/build/stores/development-stores)。适用 Shopify 套餐和服务限额。组件不会购买服务或升级套餐。[分发资格](https://shopify.dev/docs/apps/launch/distribution/select-distribution-method)和[受保护客户数据权限](https://shopify.dev/docs/apps/launch/protected-customer-data)分别核准。
 

@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import view from '../component/views/shopify.json' with { type: 'json' }
-import shop from '../component/connector/shopify.json' with { type: 'json' }
+import shop from '../component/connectors/shopify.json' with { type: 'json' }
 import fixtures from './fixtures/contracts.json' with { type: 'json' }
 
 const names = ['products', 'variants', 'inventory', 'locations', 'levels', 'low', 'orders']
