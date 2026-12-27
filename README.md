@@ -20,7 +20,7 @@ Each request covers up to 25 source rows per page, through page 10. Low-stock fi
 1. In the Area where you want to work, enable Shopify. In account settings, check the approved shop and sign in as a user who can read its products and inventory. Choose those two permissions for low stock. Leave orders off unless access has been approved separately.
 2. Select the connection in the Area, allow display and enable only the reads you need. Bind the exact permanent domain shown for the store, such as `sample-shop.myshopify.com`, in lowercase without a protocol or path. Check the account and shop again if labels match.
 3. Open the Shopify view. Choose **Products**, select a product and click **Show variants**. Select a variant and click **Show stock by location**. You can also start with **Inventory items**. To find low stock, choose **Locations**, select an active location, enter a whole-number threshold and click **Check low stock here**. If **Next** is available, continue even after an empty page.
-4. In Area Settings add **Shopify low stock** on the same connection. Choose the shop and enter the numeric location ID and threshold (default 5). Click **Check first page** to see up to three matches, or six on a large widget. **Hide** clears results. The widget has no order access.
+4. On the dashboard, open **Edit widgets** and select **Shopify low stock**. The preview uses fictional variants and never contacts the shop. Choose small (1×1), medium (2×1, default) or large (2×2). Choose the shop and enter the numeric location ID and threshold (default 5). Click **Check first page** to see up to one, three or six matches respectively. **Hide** clears results. The widget has no order access.
 5. After separate approval, enable the orders permission on the connection and the recent orders operation in the Area. Expand **Recent orders**, select a period and click **Read orders**. The window starts at the displayed UTC start time and ends just before the displayed end time. To open a supported original, check the store and destination before confirming.
 
 If an operation is unavailable, check the current account, scope and Area settings. Sign in again after the online session expires. If offline, reconnect first. If throttled, wait for the indicated interval. If a page changes underneath you or a required field is unavailable, recheck access and restart from the first page. The component does not substitute sample data.
@@ -31,7 +31,7 @@ Ask “How do I list variants with fewer than five units available at each wareh
 
 ## Requirements
 
-Use Aides 0.8.6 or later with the Shopify panel and widget, presentation version 4, service v1, ecosystemServices v2 and serviceGroups v1 on the client and workspace host. Upgrade both endpoints if the controls are missing. The guide works without a store. Store reads require internet access, an authorized Shopify store user, a trusted package, a current reviewed sign-in service and an approved shop registration. With no registration, login stays unavailable.
+Use Aides 0.8.6 or later with the Shopify panel and widget, presentation version 4, service v1, ecosystemServices v2, serviceGroups v1 and widgetPresentation v1 on the client and workspace host. Upgrade both endpoints if the controls are missing. The guide works without a store. Store reads require internet access, an authorized Shopify store user, a trusted package, a current reviewed sign-in service and an approved shop registration. With no registration, login stays unavailable.
 
 Testing requires an approved [development store](https://shopify.dev/docs/apps/build/stores/development-stores). Shopify’s plan and service limits apply. This component initiates no purchase or plan change. [Distribution eligibility](https://shopify.dev/docs/apps/launch/distribution/select-distribution-method) and [protected customer data access](https://shopify.dev/docs/apps/launch/protected-customer-data) require separate checks.
 
@@ -45,7 +45,7 @@ Testing requires an approved [development store](https://shopify.dev/docs/apps/b
 
 ## Development
 
-Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Before installation, check that `inspect` lists service v1, ecosystemServices v2 and serviceGroups v1 under hostRequirements.
+Use Node.js 24.12 or later. The [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020) predates this unreleased format. To test the development branch, use the CLI and SDK from one reviewed checkout supporting both `connectors/` and `widgetPresentation` v1. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in that checkout. Before installation, check that `inspect` lists service v1, ecosystemServices v2, serviceGroups v1 and widgetPresentation v1 under hostRequirements.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect

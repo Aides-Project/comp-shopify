@@ -2,6 +2,8 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import widget from '../component/widgets/shopify.json' with { type: 'json' }
 import shop from '../component/connectors/shopify.json' with { type: 'json' }
+import en from '../component/locales/en.json' with { type: 'json' }
+import zh from '../component/locales/zh-Hans.json' with { type: 'json' }
 import cases from './fixtures/contracts.json' with { type: 'json' }
 
 const source = widget.dataSources[0]
@@ -13,7 +15,7 @@ test('Only the native Shopify card displays stock and its only read is low', () 
   assert.equal(widget.target, 'shopify')
   assert.deepEqual(Object.keys(widget).sort(), [
     'accessibility', 'configuration', 'dataSources', 'emptyState', 'errorState', 'layout',
-    'presentationVersion', 'target', 'title'
+    'presentationVersion', 'size', 'target', 'title', 'widgetPresentation'
   ])
   assert.equal(widget.dataSources.length, 1)
   assert.deepEqual([source.id, source.operation, op.connection], ['low', 'low', 'shopify'])
@@ -31,6 +33,27 @@ test('Only the native Shopify card displays stock and its only read is low', () 
   assert.equal(widget.title, '@l10n:widget.shopify.name')
   for (const label of [widget.accessibility, widget.emptyState, widget.errorState, source.name]) {
     assert.match(label, /^@l10n:tile\.[a-zA-Z]+$/)
+  }
+})
+
+test('Gallery samples show localized low availability, including negative and zero stock', () => {
+  const { version, variants, sample } = widget.widgetPresentation
+  assert.equal(widget.size, 'medium')
+  assert.equal(version, 1)
+  assert.deepEqual(variants, { small: { maxRows: 1 }, medium: { maxRows: 3 }, large: { maxRows: 6 } })
+  assert.equal(sample.rows.length, 4)
+  for (const [locale, counts] of [
+    [en, ['−1 available', '0 available', '2 available', '4 available']],
+    [zh, ['可售 −1 件', '可售 0 件', '可售 2 件', '可售 4 件']]
+  ]) {
+    const text = key => {
+      assert.match(key, /^@l10n:tile\.sample\.\w+\.(title|value)$/)
+      const message = locale[key.slice('@l10n:'.length)]
+      assert.ok(message?.trim())
+      return message
+    }
+    assert.equal(new Set(sample.rows.map(row => text(row.title))).size, sample.rows.length)
+    assert.deepEqual(sample.rows.map(row => text(row.value)), counts)
   }
 })
 

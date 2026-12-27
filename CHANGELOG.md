@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Changed
+
+- Preview low stock in three widget sizes using fictional variants without contacting the shop. The initial size is medium.
+- Update the client and workspace host to Aides 0.8.6 or later. Store permissions are unchanged.
+
 ## 1.0.0
 
 ### Added

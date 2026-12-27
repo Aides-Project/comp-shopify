@@ -18,7 +18,7 @@ const run = (...args) => JSON.parse(execFileSync(process.execPath, [cli, ...args
 assert.equal(run('verify', zip, zip + '.sha256').ok, true)
 const { manifest, hostRequirements } = run('inspect', zip)
 assert.equal(manifest.id, 'shopify')
-assert.deepEqual(hostRequirements, { service: 1, ecosystemServices: 2, serviceGroups: 1 })
+assert.deepEqual(hostRequirements, { service: 1, ecosystemServices: 2, serviceGroups: 1, widgetPresentation: 1 })
 
 const listener = createServer().listen(0, '127.0.0.1')
 await once(listener, 'listening')
@@ -83,12 +83,20 @@ try {
   const entry = 'shopify'
   const [installed] = (await catalog()).installations
   const local = file => JSON.parse(readFileSync(new URL('../component/' + file + '.json', import.meta.url)))
+  const { size, widgetPresentation } = local('widgets/shopify')
+  assert.deepEqual(installed.widgetTemplates, { shopify: { size, widgetPresentation } })
   assert.deepEqual(installed.languages, ['en', 'zh-Hans'])
   for (const lang of installed.languages) {
     const messages = local('locales/' + lang)
     for (const key of ['connector.shopify.resourceHint', 'connector.shopify.name',
       'skill.shopify.name', 'widget.shopify.name', 'view.shopify.name']) {
       assert.equal(installed.locales[lang][key], messages[key])
+    }
+    for (const row of widgetPresentation.sample.rows) {
+      for (const ref of [row.title, row.value]) {
+        const key = ref.slice('@l10n:'.length)
+        assert.equal(installed.locales[lang][key], messages[key])
+      }
     }
     assert.equal(installed.locales[lang]['page.action.orders'], undefined)
   }
@@ -135,7 +143,9 @@ try {
     const surface = active.bindings.find(row => row.kind === kind)
     if (kind === 'widget') assert.deepEqual(surface.configuration, configuration)
     const scope = { area, binding: surface.id, version: surface.version, presentationVersion: 4 }
-    assert.deepEqual((await api('page', scope)).page, local(kind + 's/shopify'))
+    const expected = local(kind + 's/shopify')
+    if (kind === 'widget') delete expected.widgetPresentation
+    assert.deepEqual((await api('page', scope)).page, expected)
     for (const operation of ['orders', 'low', 'products']) {
       const input = operation === 'low' ? configuration : operation === 'orders' ? { resource, days: 60 } : { resource }
       const status = await api('invoke', { ...scope, operation, source: operation, input,

@@ -1,5 +1,22 @@
 {
   "presentationVersion": 4,
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": { "maxRows": 1 },
+      "medium": { "maxRows": 3 },
+      "large": { "maxRows": 6 }
+    },
+    "sample": {
+      "rows": [
+        { "title": "@l10n:tile.sample.navy.title", "value": "@l10n:tile.sample.navy.value" },
+        { "title": "@l10n:tile.sample.sage.title", "value": "@l10n:tile.sample.sage.value" },
+        { "title": "@l10n:tile.sample.cream.title", "value": "@l10n:tile.sample.cream.value" },
+        { "title": "@l10n:tile.sample.slate.title", "value": "@l10n:tile.sample.slate.value" }
+      ]
+    }
+  },
   "title": "@l10n:widget.shopify.name",
   "accessibility": "@l10n:tile.access",
   "target": "shopify",
