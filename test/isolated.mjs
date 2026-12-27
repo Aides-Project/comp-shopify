@@ -13,7 +13,8 @@ import { pathToFileURL } from 'node:url'
 const { AIDES_COMPONENT_CLI: cli, AIDES_DEBUG_SERVER: server } = process.env
 const zip = process.argv[2]
 assert(zip && isAbsolute(cli) && isAbsolute(server))
-const { manageRequest, checkInstallation } = await import(new URL('./lib/isolated.mts', pathToFileURL(cli)))
+const { manageRequest, checkInstallation, planWidgetPlacement, checkWidgetPlacement } =
+  await import(new URL('./lib/isolated.mts', pathToFileURL(cli)))
 const run = (...args) => JSON.parse(execFileSync(process.execPath, [cli, ...args]))
 assert.equal(run('verify', zip, zip + '.sha256').ok, true)
 const { manifest, hostRequirements } = run('inspect', zip)
@@ -129,7 +130,16 @@ try {
   assert.deepEqual((await catalog()).bindings.map(row => row.kind), ['connector'])
   await change('bind', { binding: { ...shared, kind: 'view' } })
   await change('bind', { binding: widget })
-  const active = await catalog()
+  let active = await catalog()
+  const bound = active.bindings.find(row => row.kind === 'widget')
+  const placement = planWidgetPlacement(active, bound, randomUUID().toUpperCase())
+  if (placement) {
+    const scope = { area, binding: bound.id, version: bound.version, presentationVersion: 4 }
+    assert.equal(await api('page', scope, true), 403)
+    const receipt = await api('widgetLayout', placement)
+    active = await catalog()
+    checkWidgetPlacement(active, placement, receipt)
+  }
   const [pkg] = active.installations
   assert.notEqual(pkg.localeStamp, installed.localeStamp)
   for (const lang of installed.languages) {
@@ -165,7 +175,7 @@ try {
   await change('remove', { binding: connector.id })
   await change('bind', { binding: { area, installation, kind: 'skill', entry, enabled: true } })
   assert.deepEqual((await catalog()).bindings.map(row => row.kind), ['skill'])
-  console.log({ languages: installed.languages, invalid, denials, standaloneGuide: true })
+  console.log({ languages: installed.languages, placedWidget: Boolean(placement), invalid, denials, standaloneGuide: true })
   await change('leave', membership)
   await change('uninstall', { installation })
   const final = await catalog()
